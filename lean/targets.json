@@ -24,6 +24,30 @@
           "value": "斯维宁在 §5.3 用这个猜想论证参数与第一积分的互换，从而联系两类 $(1,1)$ 常差分方程。"
         }
       },
+      "review": {
+        "boundary_cases": "Degree zero uses the one empty tuple and the empty product. Positive degree with s≤0 uses the empty sum. Degree one has a zero-length right sum, and s=r−1 is included.",
+        "correspondence": {
+          "conclusion": "The bracket with S first and T second equals the signed sum in Eq. (48), including the empty right side at degree one.",
+          "correspondence": "A tuple indexed by a=1,…,d corresponds to a function on Fin d with coordinate a−1. Fin s.toNat supplies the allowed tuple values. The integer lattice shifts and natural degree arguments of every factor match the source.",
+          "definitions": "The strict and weak tuple sums are the (1,1) forms of Eq. (4) and §2.3 before Eq. (10). Eq. (10) fixes the leading weak offset as r−1. The bracket is the operation defined before Eq. (45).",
+          "hypotheses": "The coefficient ring is commutative and u is an arbitrary function on the integer lattice. The quantified degree is positive and the integer width satisfies s ≥ r−1.",
+          "reviewer": "site-review-DkxBXO6rciACo4Z5Dz4nzS1UeQNl1P5kqXblZyhdUsk",
+          "scope": "The target covers exactly the Eq. (48) identity at (h,n)=(1,1) as a polynomial identity evaluated in commutative rings. Eqs. (49) and (50) express the same conjecture on p. 13.",
+          "source_statement": "Andrei K. Svinin, arXiv:1505.06394v2, §3.4, p. 12, Conjecture 1, equation (48). Sections 2.2–2.3 and 3 specify the homogeneous polynomials."
+        },
+        "dependencies": "The frozen target imports Mathlib and uses finite sums, finite products, tuple monotonicity and ring operations. The fixed TrureTuring theorem supplies the positive proof separately.",
+        "domains": "R is a Type with CommRing, u maps ℤ to R, r is a positive natural number, and s and i are integers. Natural degrees and signed widths use separate types.",
+        "evidence": {
+          "audit_sha256": "29ec776ed376de5fce7aa14ddf5a8c80d679fffd97db29c2c658b66343246f1a",
+          "owner_pull_request": 1,
+          "proposal_sha256": "ed746d19b365e470e4f2a7d391b354d6c051908fc6336671e720b4b3ac5d6615"
+        },
+        "nonvacuity": "For each positive degree r the integer width s=r−1 is available. The choice R=ℤ, i=0 and u constant one gives admissible data, and higher widths allow nonempty tuple sets.",
+        "preparer": "site-publication-eaed18eea4556397c64389895100459dc94b06aa",
+        "reviewer": "site-review-DkxBXO6rciACo4Z5Dz4nzS1UeQNl1P5kqXblZyhdUsk",
+        "source_sha256": "746c822c59d55d34477546b0f61ae6044d22694e6b9f8bd2632f87813cfda0ef",
+        "target_digest": "4319c13bc5322dc19b936bcde9705aaa88e153f2499371949c9aebf05eb21f15"
+      },
       "source": {
         "authors": [
           "Andrei K. Svinin"
@@ -34,7 +58,7 @@
         "revision": "eaed18eea4556397c64389895100459dc94b06aa",
         "sha256": "746c822c59d55d34477546b0f61ae6044d22694e6b9f8bd2632f87813cfda0ef"
       },
-      "state": "preparing",
+      "state": "ready",
       "target_digest": "4319c13bc5322dc19b936bcde9705aaa88e153f2499371949c9aebf05eb21f15"
     }
   }

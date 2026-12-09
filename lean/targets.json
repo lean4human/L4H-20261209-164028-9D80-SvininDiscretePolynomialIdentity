@@ -9,5 +9,33 @@
   "harness_revision": "7c4d354f939d2feac97eac7fb0ee0a1ef09fe091",
   "repository": "lean4human/L4H-20261209-164028-9D80-SvininDiscretePolynomialIdentity",
   "schema": "mathesis.paper-targets.v1",
-  "targets": {}
+  "targets": {
+    "proposition": {
+      "kind": "open-question",
+      "reading": {
+        "en": {
+          "statement": "Use the discrete polynomials for $(h,n)=(1,1)$. For degree $d\\ge 0$, the strict-tuple polynomial is\n\n$$T_s^d(i)=\\sum_{0\\le\\lambda_1<\\cdots<\\lambda_d\\le s-1}\\prod_{a=1}^{d}u(i+\\lambda_a+a-1)$$\n\nThe weak-tuple polynomial is\n\n$$S_s^d(i)=\\sum_{0\\le\\lambda_1\\le\\cdots\\le\\lambda_d\\le s-1}\\prod_{a=1}^{d}u(i+\\lambda_a+d-a)$$\n\nThe degree-zero polynomials are $T_s^0(i)=S_s^0(i)=1$. For $d>0$ and $s\\le 0$ both polynomials are zero by the empty-sum convention. Define the alternating convolution by\n\n$$\\langle F,G\\rangle_s^r(i)=\\sum_{j=0}^{r}(-1)^jF_{s+j}^{r-j}(i)G_{s-r+j}^{j}(i+r-j)$$\n\nProve the following identity with the stated quantifiers.\n\n$$\\langle S,T\\rangle_s^r(i)=\\sum_{j=0}^{r-2}(-1)^ju(i+r-j-2)u(i+s+j)S_{s+j+2}^{r-j-2}(i)T_{s-r+j}^{j}(i+r-j)$$\n\nFor $r=1$ the sum on the right is empty.",
+          "title": "Svinin’s discrete polynomial convolution conjecture (Conjecture 1)",
+          "value": "In §5.3 Svinin uses the conjecture to justify exchanging the parameters and first integrals that connect his two families of (1, 1) difference equations."
+        },
+        "zh": {
+          "statement": "取 $(h,n)=(1,1)$ 的离散多项式。对次数 $d\\ge 0$，严格递增元组多项式定义为\n\n$$T_s^d(i)=\\sum_{0\\le\\lambda_1<\\cdots<\\lambda_d\\le s-1}\\prod_{a=1}^{d}u(i+\\lambda_a+a-1)$$\n\n弱递增元组多项式定义为\n\n$$S_s^d(i)=\\sum_{0\\le\\lambda_1\\le\\cdots\\le\\lambda_d\\le s-1}\\prod_{a=1}^{d}u(i+\\lambda_a+d-a)$$\n\n零次多项式满足 $T_s^0(i)=S_s^0(i)=1$。当 $d>0$ 且 $s\\le 0$ 时，两种多项式都按空和约定取零。定义交错卷积\n\n$$\\langle F,G\\rangle_s^r(i)=\\sum_{j=0}^{r}(-1)^jF_{s+j}^{r-j}(i)G_{s-r+j}^{j}(i+r-j)$$\n\n证明在给定的量词下恒有\n\n$$\\langle S,T\\rangle_s^r(i)=\\sum_{j=0}^{r-2}(-1)^ju(i+r-j-2)u(i+s+j)S_{s+j+2}^{r-j-2}(i)T_{s-r+j}^{j}(i+r-j)$$\n\n当 $r=1$ 时，右侧为空和。",
+          "title": "斯维宁的离散多项式卷积猜想（猜想 1）",
+          "value": "斯维宁在 §5.3 用这个猜想论证参数与第一积分的互换，从而联系两类 $(1,1)$ 常差分方程。"
+        }
+      },
+      "source": {
+        "authors": [
+          "Andrei K. Svinin"
+        ],
+        "locator": "arXiv:1505.06394v2, §3.4, p. 12, Conjecture 1, Eq. (48). The operation is defined in the same section.",
+        "path": "README.md",
+        "prior_credit": "Andrei K. Svinin proves the cases r = 1, 2, 3 in §3.4 and Appendix H. TrureTuring proves the full identity over commutative rings in D5.S1.Recurrence.Algebraic.SvininDiscretePolynomialIdentity.result at revision 0bfd2147cbda680ea2e9b4872abf86ad8ca7d1e5.",
+        "revision": "eaed18eea4556397c64389895100459dc94b06aa",
+        "sha256": "746c822c59d55d34477546b0f61ae6044d22694e6b9f8bd2632f87813cfda0ef"
+      },
+      "state": "preparing",
+      "target_digest": "4319c13bc5322dc19b936bcde9705aaa88e153f2499371949c9aebf05eb21f15"
+    }
+  }
 }

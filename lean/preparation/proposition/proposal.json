@@ -1,0 +1,111 @@
+{
+  "clauses": [
+    {
+      "excerpt": "Use the discrete polynomials for $(h,n)=(1,1)$. For degree $d\\ge 0$, the strict-tuple polynomial is\n\n$$T_s^d(i)=\\sum_{0\\le\\lambda_1<\\cdots<\\lambda_d\\le s-1}\\prod_{a=1}^{d}u(i+\\lambda_a+a-1)$$",
+      "id": "strict-tuples-and-specialization",
+      "lean_fragment": "noncomputable def SvininDiscretePolynomialIdentity.T {R : Type} [CommRing R]\n    (u : ℤ → R) (r : ℕ) (s i : ℤ) : R := by\n  classical\n  exact ∑ lam ∈ (univ : Finset (Fin r → Fin s.toNat)).filter StrictMono,\n    ∏ a : Fin r, u (i + (lam a : ℤ) + (a : ℤ))",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "The weak-tuple polynomial is\n\n$$S_s^d(i)=\\sum_{0\\le\\lambda_1\\le\\cdots\\le\\lambda_d\\le s-1}\\prod_{a=1}^{d}u(i+\\lambda_a+d-a)$$",
+      "id": "weak-tuples",
+      "lean_fragment": "noncomputable def SvininDiscretePolynomialIdentity.S {R : Type} [CommRing R]\n    (u : ℤ → R) (r : ℕ) (s i : ℤ) : R := by\n  classical\n  exact ∑ lam ∈ (univ : Finset (Fin r → Fin s.toNat)).filter Monotone,\n    ∏ a : Fin r, u (i + (lam a : ℤ) + ((r : ℤ) - 1 - (a : ℤ)))",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "The degree-zero polynomials are $T_s^0(i)=S_s^0(i)=1$. For $d>0$ and $s\\le 0$ both polynomials are zero by the empty-sum convention.",
+      "id": "polynomial-boundary-conventions",
+      "lean_fragment": "noncomputable def SvininDiscretePolynomialIdentity.T {R : Type} [CommRing R]\n    (u : ℤ → R) (r : ℕ) (s i : ℤ) : R := by\n  classical\n  exact ∑ lam ∈ (univ : Finset (Fin r → Fin s.toNat)).filter StrictMono,\n    ∏ a : Fin r, u (i + (lam a : ℤ) + (a : ℤ))\n\n/-- Svinin's weak-tuple polynomial in the (1, 1) case of §2.3. -/\nnoncomputable def SvininDiscretePolynomialIdentity.S {R : Type} [CommRing R]\n    (u : ℤ → R) (r : ℕ) (s i : ℤ) : R := by\n  classical\n  exact ∑ lam ∈ (univ : Finset (Fin r → Fin s.toNat)).filter Monotone,\n    ∏ a : Fin r, u (i + (lam a : ℤ) + ((r : ℤ) - 1 - (a : ℤ)))",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Define the alternating convolution by\n\n$$\\langle F,G\\rangle_s^r(i)=\\sum_{j=0}^{r}(-1)^jF_{s+j}^{r-j}(i)G_{s-r+j}^{j}(i+r-j)$$",
+      "id": "alternating-convolution",
+      "lean_fragment": "def SvininDiscretePolynomialIdentity.bracket {R : Type} [CommRing R]\n    (F G : ℕ → ℤ → ℤ → R) (r : ℕ) (s i : ℤ) : R :=\n  ∑ j ∈ range (r + 1), (-1) ^ j * F (r - j) (s + j) i * G j (s - r + j) (i + r - j)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Let $R$ be any commutative ring and $u\\colon\\mathbb{Z}\\to R$ any function. The identity is to hold for every integer $r\\ge 1$, every integer $s\\ge r-1$ and every $i\\in\\mathbb{Z}$.",
+      "id": "universal-quantifiers",
+      "lean_fragment": "  ∀ (R : Type) [CommRing R] (u : ℤ → R) (r : ℕ), 1 ≤ r →\n    ∀ s : ℤ, (r : ℤ) - 1 ≤ s → ∀ i : ℤ,",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Prove the following identity with the stated quantifiers.\n\n$$\\langle S,T\\rangle_s^r(i)=\\sum_{j=0}^{r-2}(-1)^ju(i+r-j-2)u(i+s+j)S_{s+j+2}^{r-j-2}(i)T_{s-r+j}^{j}(i+r-j)$$",
+      "id": "equation-48",
+      "lean_fragment": "SvininDiscretePolynomialIdentity.bracket\n          (SvininDiscretePolynomialIdentity.S u) (SvininDiscretePolynomialIdentity.T u) r s i =\n        ∑ j ∈ range (r - 1), (-1) ^ j * u (i + r - j - 2) * u (i + s + j) *\n          SvininDiscretePolynomialIdentity.S u (r - j - 2) (s + j + 2) i *\n          SvininDiscretePolynomialIdentity.T u j (s - r + j) (i + r - j)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "For $r=1$ the sum on the right is empty.",
+      "id": "degree-one",
+      "lean_fragment": "∑ j ∈ range (r - 1), (-1) ^ j * u (i + r - j - 2) * u (i + s + j) *",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "open-question",
+  "producer_operation": "site-publication-eaed18eea4556397c64389895100459dc94b06aa",
+  "reading": {
+    "en": {
+      "contribution": "The target encodes the two homogeneous tuple sums and the §3.4 alternating convolution, then states the full identity (48) for all allowed degrees and widths over commutative coefficient rings.",
+      "credit": "Andrei K. Svinin posed Conjecture 1 in arXiv:1505.06394v2 (2015). Appendix H explains degree one and proves degrees two and three. TrureTuring proves the full identity in the fixed result declaration at revision 0bfd2147cbda680ea2e9b4872abf86ad8ca7d1e5.",
+      "motivation": "Svinin uses Conjecture 1 in §5.3 to exchange parameters and first integrals and relate two families of ordinary difference equations with a Lax representation in the (1,1) specialization.",
+      "statement": "Use the discrete polynomials for $(h,n)=(1,1)$. For degree $d\\ge 0$, the strict-tuple polynomial is\n\n$$T_s^d(i)=\\sum_{0\\le\\lambda_1<\\cdots<\\lambda_d\\le s-1}\\prod_{a=1}^{d}u(i+\\lambda_a+a-1)$$\n\nThe weak-tuple polynomial is\n\n$$S_s^d(i)=\\sum_{0\\le\\lambda_1\\le\\cdots\\le\\lambda_d\\le s-1}\\prod_{a=1}^{d}u(i+\\lambda_a+d-a)$$\n\nThe degree-zero polynomials are $T_s^0(i)=S_s^0(i)=1$. For $d>0$ and $s\\le 0$ both polynomials are zero by the empty-sum convention. Define the alternating convolution by\n\n$$\\langle F,G\\rangle_s^r(i)=\\sum_{j=0}^{r}(-1)^jF_{s+j}^{r-j}(i)G_{s-r+j}^{j}(i+r-j)$$\n\nProve the following identity with the stated quantifiers.\n\n$$\\langle S,T\\rangle_s^r(i)=\\sum_{j=0}^{r-2}(-1)^ju(i+r-j-2)u(i+s+j)S_{s+j+2}^{r-j-2}(i)T_{s-r+j}^{j}(i+r-j)$$\n\nFor $r=1$ the sum on the right is empty.",
+      "title": "Svinin’s discrete polynomial convolution conjecture (Conjecture 1)"
+    },
+    "zh": {
+      "contribution": "目标用两类齐次元组和表达离散多项式，以 §3.4 的交错卷积陈述式 (48)。其量词覆盖任意交换环、所有允许的次数和下标以及每个整数格点。",
+      "credit": "安德烈·K. 斯维宁在 2015 年预印本 arXiv:1505.06394v2 提出猜想 1，附录 H 说明一次情形并证明二次和三次情形。TrureTuring 在固定提交 0bfd2147cbda680ea2e9b4872abf86ad8ca7d1e5 的 result 声明给出全范围证明。",
+      "motivation": "斯维宁在 §5.3 使用猜想 1 确立参数与第一积分的互换，从而联系具有 Lax 对表示的两类 (1,1) 常差分方程。",
+      "statement": "取 $(h,n)=(1,1)$ 的离散多项式。对次数 $d\\ge 0$，严格递增元组多项式定义为\n\n$$T_s^d(i)=\\sum_{0\\le\\lambda_1<\\cdots<\\lambda_d\\le s-1}\\prod_{a=1}^{d}u(i+\\lambda_a+a-1)$$\n\n弱递增元组多项式定义为\n\n$$S_s^d(i)=\\sum_{0\\le\\lambda_1\\le\\cdots\\le\\lambda_d\\le s-1}\\prod_{a=1}^{d}u(i+\\lambda_a+d-a)$$\n\n零次多项式满足 $T_s^0(i)=S_s^0(i)=1$。当 $d>0$ 且 $s\\le 0$ 时，两种多项式都按空和约定取零。定义交错卷积\n\n$$\\langle F,G\\rangle_s^r(i)=\\sum_{j=0}^{r}(-1)^jF_{s+j}^{r-j}(i)G_{s-r+j}^{j}(i+r-j)$$\n\n证明在给定的量词下恒有\n\n$$\\langle S,T\\rangle_s^r(i)=\\sum_{j=0}^{r-2}(-1)^ju(i+r-j-2)u(i+s+j)S_{s+j+2}^{r-j-2}(i)T_{s-r+j}^{j}(i+r-j)$$\n\n当 $r=1$ 时，右侧为空和。",
+      "title": "斯维宁的离散多项式卷积猜想（猜想 1）"
+    }
+  },
+  "repository": "lean4human/L4H-20261209-164028-9D80-SvininDiscretePolynomialIdentity",
+  "review_scope": {
+    "boundary_cases": "Degree zero uses the one empty tuple and the empty product. Positive degree with s≤0 uses the empty sum. Degree one has a zero-length right sum, and s=r−1 is included.",
+    "correspondence": {
+      "conclusion": "The bracket with S first and T second equals the signed sum in Eq. (48), including the empty right side at degree one.",
+      "correspondence": "A tuple indexed by a=1,…,d corresponds to a function on Fin d with coordinate a−1. Fin s.toNat supplies the allowed tuple values. The integer lattice shifts and natural degree arguments of every factor match the source.",
+      "definitions": "The strict and weak tuple sums are the (1,1) forms of Eq. (4) and §2.3 before Eq. (10). Eq. (10) fixes the leading weak offset as r−1. The bracket is the operation defined before Eq. (45).",
+      "hypotheses": "The coefficient ring is commutative and u is an arbitrary function on the integer lattice. The quantified degree is positive and the integer width satisfies s ≥ r−1.",
+      "reviewer": "site-review-DkxBXO6rciACo4Z5Dz4nzS1UeQNl1P5kqXblZyhdUsk",
+      "scope": "The target covers exactly the Eq. (48) identity at (h,n)=(1,1) as a polynomial identity evaluated in commutative rings. Eqs. (49) and (50) express the same conjecture on p. 13.",
+      "source_statement": "Andrei K. Svinin, arXiv:1505.06394v2, §3.4, p. 12, Conjecture 1, equation (48). Sections 2.2–2.3 and 3 specify the homogeneous polynomials."
+    },
+    "dependencies": "The frozen target imports Mathlib and uses finite sums, finite products, tuple monotonicity and ring operations. The fixed TrureTuring theorem supplies the positive proof separately.",
+    "domains": "R is a Type with CommRing, u maps ℤ to R, r is a positive natural number, and s and i are integers. Natural degrees and signed widths use separate types.",
+    "nonvacuity": "For each positive degree r the integer width s=r−1 is available. The choice R=ℤ, i=0 and u constant one gives admissible data, and higher widths allow nonempty tuple sets.",
+    "preparer": "site-publication-eaed18eea4556397c64389895100459dc94b06aa",
+    "reviewer": "site-review-DkxBXO6rciACo4Z5Dz4nzS1UeQNl1P5kqXblZyhdUsk",
+    "source_sha256": "746c822c59d55d34477546b0f61ae6044d22694e6b9f8bd2632f87813cfda0ef",
+    "target_digest": "4319c13bc5322dc19b936bcde9705aaa88e153f2499371949c9aebf05eb21f15"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "Andrei K. Svinin"
+    ],
+    "locator": "arXiv:1505.06394v2, §3.4, p. 12, Conjecture 1, Eq. (48). The operation is defined in the same section.",
+    "path": "README.md",
+    "prior_credit": "Andrei K. Svinin proves the cases r = 1, 2, 3 in §3.4 and Appendix H. TrureTuring proves the full identity over commutative rings in D5.S1.Recurrence.Algebraic.SvininDiscretePolynomialIdentity.result at revision 0bfd2147cbda680ea2e9b4872abf86ad8ca7d1e5.",
+    "revision": "eaed18eea4556397c64389895100459dc94b06aa",
+    "sha256": "746c822c59d55d34477546b0f61ae6044d22694e6b9f8bd2632f87813cfda0ef"
+  },
+  "source_digest": "746c822c59d55d34477546b0f61ae6044d22694e6b9f8bd2632f87813cfda0ef",
+  "sources": {
+    "README.md": {
+      "sha256": "746c822c59d55d34477546b0f61ae6044d22694e6b9f8bd2632f87813cfda0ef"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib\n\nopen Finset\n\n/-- Svinin's strict-tuple polynomial in the (1, 1) case of Eq. (4). -/\nnoncomputable def SvininDiscretePolynomialIdentity.T {R : Type} [CommRing R]\n    (u : ℤ → R) (r : ℕ) (s i : ℤ) : R := by\n  classical\n  exact ∑ lam ∈ (univ : Finset (Fin r → Fin s.toNat)).filter StrictMono,\n    ∏ a : Fin r, u (i + (lam a : ℤ) + (a : ℤ))\n\n/-- Svinin's weak-tuple polynomial in the (1, 1) case of §2.3. -/\nnoncomputable def SvininDiscretePolynomialIdentity.S {R : Type} [CommRing R]\n    (u : ℤ → R) (r : ℕ) (s i : ℤ) : R := by\n  classical\n  exact ∑ lam ∈ (univ : Finset (Fin r → Fin s.toNat)).filter Monotone,\n    ∏ a : Fin r, u (i + (lam a : ℤ) + ((r : ℤ) - 1 - (a : ℤ)))\n\n/-- The alternating convolution in §3.4. -/\ndef SvininDiscretePolynomialIdentity.bracket {R : Type} [CommRing R]\n    (F G : ℕ → ℤ → ℤ → R) (r : ℕ) (s i : ℤ) : R :=\n  ∑ j ∈ range (r + 1), (-1) ^ j * F (r - j) (s + j) i * G j (s - r + j) (i + r - j)\n\n/-- Svinin's Conjecture 1, Eq. (48) of arXiv:1505.06394v2. -/\ndef wishpool_target_prop : Prop :=\n  ∀ (R : Type) [CommRing R] (u : ℤ → R) (r : ℕ), 1 ≤ r →\n    ∀ s : ℤ, (r : ℤ) - 1 ≤ s → ∀ i : ℤ,\n      SvininDiscretePolynomialIdentity.bracket\n          (SvininDiscretePolynomialIdentity.S u) (SvininDiscretePolynomialIdentity.T u) r s i =\n        ∑ j ∈ range (r - 1), (-1) ^ j * u (i + r - j - 2) * u (i + s + j) *\n          SvininDiscretePolynomialIdentity.S u (r - j - 2) (s + j + 2) i *\n          SvininDiscretePolynomialIdentity.T u j (s - r + j) (i + r - j)\n",
+    "state": "preparing",
+    "target_digest": "4319c13bc5322dc19b936bcde9705aaa88e153f2499371949c9aebf05eb21f15"
+  },
+  "target_id": "proposition"
+}

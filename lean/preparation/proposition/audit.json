@@ -1,0 +1,97 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "For d=0 there is one empty tuple. For d>0 a width s<d gives no strictly increasing tuple, including s≤0.",
+      "clause": "strict-tuples-and-specialization",
+      "conclusion": "The product over zero-based Fin d shifts i by the chosen coordinate plus the position, reproducing every T factor.",
+      "definitions": "StrictMono on maps Fin d → Fin s.toNat encodes the strict chain of tuple coordinates from zero through s−1.",
+      "dependencies": "The definition uses Mathlib finite functions, the StrictMono filter and finite products in the coefficient ring.",
+      "hypotheses": "Setting h=n=1 in Eq. (4) and using a one-based factor number gives λₐ+a−1 as the offset over a commutative ring.",
+      "nonvacuity": "When s=d=1, the single allowed tuple is (0) and the product is u(i), so the definition has its expected evaluation.",
+      "quantifiers": "The strict sum is defined for every natural degree d and integer s and i. Lean names the degree r within T.",
+      "scope_and_credit": "The strict sum is Eq. (4) of Svinin’s §2.2 specialized to the unit steps used throughout §3.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The empty product gives one at degree zero. In positive degree width one has the single tuple of all zero coordinates.",
+      "clause": "weak-tuples",
+      "conclusion": "The Lean offset d−1−a for a zero-based position gives d−a for the corresponding one-based position in the manuscript.",
+      "definitions": "Monotone on maps Fin d → Fin s.toNat expresses the chain of weak inequalities and permits repeated coordinates.",
+      "dependencies": "Mathlib supplies the Monotone filter, all finite functions and the commutative ring product for the tuple weights.",
+      "hypotheses": "The (1,1) specialization converts the descending offset in factor a to d−a. Eq. (10) gives d−1 for its first factor.",
+      "nonvacuity": "At s=1 and d≥1 the product sees u(i+d−1) through u(i), matching the source’s width-one initial condition.",
+      "quantifiers": "The weak sum ranges over each natural degree d, with integer subscript s and lattice location i.",
+      "scope_and_credit": "Svinin’s homogeneous weak sum lies in §2.3. Eq. (10) and the initial condition identify the printed leading k−1 as r−1.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "At s=0 or s=−1, the degree-zero value is one. In particular T of degree zero still supplies the j=0 factor at s=r−1.",
+      "clause": "polynomial-boundary-conventions",
+      "conclusion": "At degree zero a singleton sum of an empty product yields one. For positive degree and s≤0 no tuple exists and the sum is zero.",
+      "definitions": "Fin 0 has no elements, and a function from it is unique. Both monotonicity filters accept the empty function.",
+      "dependencies": "Only the empty sum and empty product laws and the integer-to-natural conversion enter these conventions.",
+      "hypotheses": "At positive degree Fin d has an element. At nonpositive s, Int.toNat is zero and the tuple codomain is Fin 0.",
+      "nonvacuity": "The conventions determine actual factors of the equality, including the convolution at r=1 and s=0.",
+      "quantifiers": "The zero-degree convention applies at each integer s and i. The vanishing convention applies at positive degree and s≤0.",
+      "scope_and_credit": "Svinin gives the degree-zero values in §§2.2–2.3. The empty tuple domain implements the nonpositive-width convention in §3.4 at positive degree.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The j=0 term uses T at degree zero and can have width −1. The j=r term uses S at degree zero.",
+      "clause": "alternating-convolution",
+      "conclusion": "The first factor has arguments (r−j,s+j,i). The second has arguments (j,s−r+j,i+r−j), in degree-width-lattice order.",
+      "definitions": "Range(r+1) is the index set j=0,…,r, weighted by (−1)^j. The two families are evaluated at the displayed triples.",
+      "dependencies": "This definition uses Mathlib Finset range, integer shifts and ring addition, multiplication and negation.",
+      "hypotheses": "The source’s normalization F_s^0=G_s^0=1 holds for S and T from the degree-zero convention. Positive degree at s≤0 gives zero.",
+      "nonvacuity": "For any r≥1 the bracket contains r+1 summands before evaluating factors, with both endpoint terms included.",
+      "quantifiers": "The bracket takes two degree-width-lattice families, a natural degree r and integer width and lattice indices s and i.",
+      "scope_and_credit": "The bracket instantiates Svinin’s §3.4 binary operation on the homogeneous pair (S,T) used in Eq. (48).",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Both inequalities are inclusive, so r=1 and s=r−1 survive. The lattice parameter i may be any negative integer as well.",
+      "clause": "universal-quantifiers",
+      "conclusion": "The equality is asserted at every admissible choice of R, u, r, s and i as a polynomial identity.",
+      "definitions": "The positive natural degree represents the positive integer degree, with an integer cast for comparisons involving s.",
+      "dependencies": "The definitions and Eq. (48) use integer-coefficient polynomial operations, which interpret in any commutative ring.",
+      "hypotheses": "The explicit bounds are 1≤r and (r:ℤ)−1≤s. The function u can take arbitrary values at integer sites.",
+      "nonvacuity": "Each positive r admits s=r−1 and every i, for example i=0 with R=ℤ and constant input u=1.",
+      "quantifiers": "The target quantifies over a ring R with CommRing, a function u : ℤ → R, positive natural r and integers s and i.",
+      "scope_and_credit": "Eq. (48) fixes the width inequality for every positive degree. The ring quantifier makes the integral polynomial interpretation explicit.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "At s=r−1 the T width in a term j>0 is j−1 and its strict sum vanishes. The j=0 term uses degree zero.",
+      "clause": "equation-48",
+      "conclusion": "The bracket (S,T) equals the sum through r−2 with sign (−1)^j, S at (r−j−2,s+j+2,i), and T at (j,s−r+j,i+r−j).",
+      "definitions": "The two scalar factors u(i+r−j−2) and u(i+s+j) represent the unindexed field T at those sites in the source.",
+      "dependencies": "The proposition uses the frozen definitions of S, T and bracket, and its equality is meaningful using only commutative ring operations.",
+      "hypotheses": "Throughout the right sum j<r−1, so each occurring subtraction r−j−2 is a valid natural degree and agrees with the source index.",
+      "nonvacuity": "At r=2 the right side has exactly one term and uses both degree-zero factors, preserving the quadratic term in the conjecture.",
+      "quantifiers": "The displayed equality is the conclusion under every ring, input, degree, width and lattice quantifier of the target.",
+      "scope_and_credit": "This is Svinin’s Conjecture 1 in §3.4. The paper gives degrees 1–3, while the fixed TrureTuring result proves every positive degree.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "At s=0 the degree-one polynomial values are both zero. The bracket and the empty right sum therefore agree at the corner.",
+      "clause": "degree-one",
+      "conclusion": "At r=1, the formula asserts the degree-one bracket is zero. Its two terms reduce to S_s^1(i) and the negative of T_s^1(i).",
+      "definitions": "The right-side Finset range uses r−1, which at r=1 is zero. Its finite sum is the additive identity.",
+      "dependencies": "The empty sum law and the degree-zero polynomial convention suffice to interpret this specialization of the displayed equality.",
+      "hypotheses": "This specialization meets the positivity requirement, and widths s=0 and s>0 are both allowed.",
+      "nonvacuity": "At r=1 and s=1 the left terms use the single tuple of value zero. The equality still constrains this actual endpoint case.",
+      "quantifiers": "The boundary case specializes the universally quantified degree to one while retaining every width s≥0 and every integer i.",
+      "scope_and_credit": "Svinin singles out r=1 as immediate at the start of Appendix H on p. 34. The frozen statement preserves the same case.",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "ed746d19b365e470e4f2a7d391b354d6c051908fc6336671e720b4b3ac5d6615",
+  "repository": "lean4human/L4H-20261209-164028-9D80-SvininDiscretePolynomialIdentity",
+  "reviewer_operation": "site-review-DkxBXO6rciACo4Z5Dz4nzS1UeQNl1P5kqXblZyhdUsk",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "All mathematical content of the frozen original statement and assumptions is accounted for by the seven anchored clauses. They cover the (1,1) specialization, both polynomial definitions, the zero and empty-sum conventions, the weighted bracket, all quantifiers, the full equality and its degree-one limit. The paper at pp. 3, 5, 9 and 12 and Appendix H fixes these meanings, with Eq. (10) resolving the weak-sum first-factor index. The degree range, sign, coefficients, subscripts and lattice shifts agree with Target.lean.",
+  "source_digest": "746c822c59d55d34477546b0f61ae6044d22694e6b9f8bd2632f87813cfda0ef",
+  "target_id": "proposition"
+}
